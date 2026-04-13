@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Explore, Home } from "./pages";
+import { Explore, Home, NotFound } from "./pages";
 
 const App = () => {
 	return (
@@ -7,6 +7,7 @@ const App = () => {
 			<Routes>
 				<Route path="/" element={<Home />} />
 				<Route path="/explore/:placeId" element={<Explore />} />
+				<Route path="*" element={<NotFound />} />
 			</Routes>
 		</BrowserRouter>
 	);

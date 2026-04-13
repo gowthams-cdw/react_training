@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Card, ContactUs, Header } from "@/components";
 import { fetchAllLocations } from "@/services/locationServices";
 import styles from "./index.module.css";
 
 const Explore = () => {
+	const navigate = useNavigate();
+
 	const { placeId } = useParams();
 	const capitalizedPlaceId = placeId.charAt(0).toUpperCase() + placeId.slice(1);
 
@@ -21,6 +23,7 @@ const Explore = () => {
 				setLocations(locationData);
 			} catch (error) {
 				console.error("Error fetching locations:", error);
+				navigate("/not-found");
 			}
 		};
 
@@ -28,14 +31,18 @@ const Explore = () => {
 	}, []);
 	const pageLocation = locations[placeId.toLowerCase()];
 
+	if (!pageLocation) {
+		navigate("/not-found");
+	}
+
 	return (
 		<>
-			{/* header */}
-			<Header />
-
 			{/* conditional rendering */}
 			{pageLocation && (
 				<>
+					{/* header */}
+					<Header />
+
 					<main className={styles.main}>
 						<div className={styles.mainContent}>
 							<p className={styles.mainContentPlace}>{capitalizedPlaceId}</p>
@@ -59,7 +66,15 @@ const Explore = () => {
 					{/* full description */}
 					<div className={styles.fullDescriptionContainer}>
 						<p className={styles.fullDescription}>
-							{pageLocation.fullDescription}
+							{pageLocation.fullDescription.split("\\n").map((line, index) => (
+								<span key={index}>
+									{line}
+									{index !==
+										pageLocation.fullDescription.split("\\n").length - 1 && (
+										<div className={styles.lineBreak}></div>
+									)}
+								</span>
+							))}
 						</p>
 					</div>
 
@@ -88,11 +103,11 @@ const Explore = () => {
 								})}
 						</div>
 					</div>
+
+					{/* contact us */}
+					<ContactUs />
 				</>
 			)}
-
-			{/* contact us */}
-			<ContactUs />
 		</>
 	);
 };
