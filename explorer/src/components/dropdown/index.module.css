@@ -1,0 +1,39 @@
+.dropdown {
+	width: 100%;
+	position: relative;
+	font-size: 0.85rem;
+	color: #909090;
+
+	.dropdownHeader {
+		background: #ffffff;
+		padding: 1.2rem 1.5rem;
+		border: 1px solid #979797;
+		cursor: pointer;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+
+		&.transparentBg {
+			background: transparent;
+		}
+	}
+
+	.dropdownList {
+		position: absolute;
+		width: 100%;
+		background: #ffffff;
+		border: 0.0625rem solid #979797;
+		border-top: none;
+		z-index: 10;
+
+		.dropdownItem {
+			padding: 1rem 1.5rem;
+			cursor: pointer;
+			transition: background 0.2s ease;
+
+			&:hover {
+				background: #eee;
+			}
+		}
+	}
+}

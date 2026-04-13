@@ -1,0 +1,36 @@
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.875rem 3.0625rem 1.5rem 3.0625rem;
+
+	.headerLogoLink {
+		text-decoration: none;
+
+		.headerLogoContainer {
+			height: 1.6875rem;
+			width: 6.625rem;
+
+			.headerLogo {
+				height: 100%;
+				width: 100%;
+				object-fit: cover;
+			}
+		}
+	}
+
+	.headerLinks {
+		display: flex;
+		gap: 3rem;
+
+		.headerLink {
+			text-decoration: none;
+			color: #702053;
+			font-size: 0.8rem;
+			font-weight: 500;
+		}
+
+		.headerLinkActive {
+		}
+	}
+}

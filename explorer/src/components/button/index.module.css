@@ -1,0 +1,19 @@
+.button {
+  background-color: #702053;
+  color: #ffffff;
+  font-size: 0.85rem;
+  padding: 0.58rem 1.9rem;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+  }
+}
