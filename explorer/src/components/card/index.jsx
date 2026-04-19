@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components";
+import { Button, Image } from "@/components";
+import { cardComponentConstant } from "@/constants";
 import styles from "./index.module.css";
 
 const Card = ({ title, location, content }) => {
@@ -9,10 +10,9 @@ const Card = ({ title, location, content }) => {
 	return (
 		<article className={styles.container}>
 			<figure className={styles.imgContainer}>
-				<img
-					src={`/src/assets/${location}.png`}
+				<Image
+					src={`/assets/${location.toLowerCase()}.png`.toString()}
 					alt={location}
-					className={styles.img}
 				/>
 			</figure>
 
@@ -21,7 +21,7 @@ const Card = ({ title, location, content }) => {
 			<p className={styles.content}>{content}</p>
 
 			<Button onClick={() => navigate(`/explore/${location.toLowerCase()}`)}>
-				READ MORE
+				{cardComponentConstant.buttonText}
 			</Button>
 		</article>
 	);

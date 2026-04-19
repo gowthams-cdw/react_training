@@ -6,6 +6,7 @@ import styles from "./index.module.css";
 const DropDown = ({
 	options = [],
 	onChange = () => {},
+	onEnter = () => {},
 	transparentBg = false,
 }) => {
 	const [open, setOpen] = useState(false);
@@ -31,7 +32,16 @@ const DropDown = ({
 	}, [open]);
 
 	return (
-		<div ref={dropdownRef} className={styles.dropdown}>
+		<div
+			ref={dropdownRef}
+			className={styles.dropdown}
+			tabIndex={0}
+			onKeyDown={(e) => {
+				if (e.key === "Enter" && selected.value) {
+					onEnter(selected.value);
+				}
+			}}
+		>
 			<div
 				className={`${styles.dropdownHeader} ${transparentBg ? styles.transparentBg : ""}`}
 				onClick={() => setOpen((prev) => !prev)}
@@ -70,6 +80,7 @@ DropDown.propTypes = {
 		}),
 	),
 	onChange: PropTypes.func,
+	onEnter: PropTypes.func,
 	transparentBg: PropTypes.bool,
 };
 

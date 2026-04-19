@@ -25,6 +25,8 @@
 		border: 0.0625rem solid #979797;
 		border-top: none;
 		z-index: 10;
+		max-height: 11.25rem;
+		overflow: scroll;
 
 		.dropdownItem {
 			padding: 1rem 1.5rem;

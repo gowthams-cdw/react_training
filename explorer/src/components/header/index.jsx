@@ -1,4 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
+import { Image } from "@/components";
+import { headerComponentConstant } from "@/constants";
 import styles from "./index.module.css";
 
 const Header = () => {
@@ -10,45 +12,23 @@ const Header = () => {
 				{/* figure component for logo */}
 				<figure className={styles.headerLogoContainer}>
 					{/* logo image */}
-					<img
-						src="/src/assets/logo.png"
-						alt="explorer logo"
-						className={styles.headerLogo}
-					/>
+					<Image src="/assets/logo.png" alt="explorer logo" />
 				</figure>
 			</Link>
 
 			{/* nav links */}
 			<nav className={styles.headerLinks}>
-				{/* link for hotels */}
-				<NavLink
-					to="/hotels"
-					className={({ isActive }) =>
-						`${styles.headerLink} ${isActive && styles.headerLinkActive}`
-					}
-				>
-					Hotels
-				</NavLink>
-
-				{/* link for bike rentals  */}
-				<NavLink
-					to="/bike-rentals"
-					className={({ isActive }) =>
-						`${styles.headerLink} ${isActive && styles.headerLinkActive}`
-					}
-				>
-					Bike Rentals
-				</NavLink>
-
-				{/* link for restaurants */}
-				<NavLink
-					to="/restaurants"
-					className={({ isActive }) =>
-						`${styles.headerLink} ${isActive && styles.headerLinkActive}`
-					}
-				>
-					Restaurants
-				</NavLink>
+				{/* links */}
+				{headerComponentConstant.navLinks.map((navLink) => (
+					<NavLink
+						to={navLink.link}
+						className={({ isActive }) =>
+							`${styles.headerLink} ${isActive && styles.headerLinkActive}`
+						}
+					>
+						{navLink.text}
+					</NavLink>
+				))}
 			</nav>
 		</header>
 	);

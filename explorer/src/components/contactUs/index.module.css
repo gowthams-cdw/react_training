@@ -6,23 +6,11 @@
 		flex-direction: column;
 		align-items: flex-start;
 		height: 100%;
-		width: 100%;
+		width: 90%;
 		max-width: 33.5rem;
 		margin: auto;
 		padding-top: 4.1rem;
-    padding-bottom: 4.75rem;
-
-		.heading {
-			color: #702053;
-			font-size: 2.25rem;
-			font-weight: 400;
-		}
-
-		.subHeading {
-			color: #8e5179;
-			font-size: 1.15rem;
-			font-weight: 300;
-		}
+		padding-bottom: 4.75rem;
 
 		.inputsContainer {
 			display: flex;
@@ -60,19 +48,38 @@
 	}
 }
 
-.toast {
-	position: fixed;
-	bottom: 1.5rem;
-	left: 18rem;
-	width: 45rem;
-	margin: auto;
-	background-color: #702053;
-	color: #f8f5f8;
-	font-size: 1.5rem;
-	padding: 1.2rem;
+.toastContainer {
+	position: relative;
+	margin: 2rem 0 2rem 0;
 
-	.toastHighlight {
-		color: #ffffff;
-		font-weight: 700;
+	.toast {
+		position: absolute;
+		left: -8rem;
+		width: 50rem;
+		background-color: #702053;
+		color: #f8f5f8;
+		font-size: 1.5rem;
+		padding: 1.2rem;
+
+		.toastHighlight {
+			color: #ffffff;
+			font-weight: 700;
+		}
+	}
+}
+
+@media (max-width: 1024px) {
+	.toastContainer {
+		position: relative;
+		margin: 1rem 0 1rem 0;
+		width: 100%;
+
+		.toast {
+			position: relative;
+			top: 0;
+			left: 0;
+			width: 100%;
+			font-size: 1.2rem;
+		}
 	}
 }

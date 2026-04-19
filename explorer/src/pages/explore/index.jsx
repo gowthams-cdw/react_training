@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Card, ContactUs, Header } from "@/components";
-import { fetchAllLocations } from "@/services/locationServices";
+import {
+	Card,
+	ContactUs,
+	Header,
+	HeadingSubHeading,
+	Image,
+} from "@/components";
+import { explorerPageConstant } from "@/constants";
+import { useLocations } from "@/context";
 import styles from "./index.module.css";
 
 const Explore = () => {
@@ -10,30 +17,37 @@ const Explore = () => {
 	const { placeId } = useParams();
 	const capitalizedPlaceId = placeId.charAt(0).toUpperCase() + placeId.slice(1);
 
-	const [locations, setLocations] = useState({});
+	const { locations, isLoading } = useLocations();
+	const [locationDataMap, setLocationDataMap] = useState({});
+	const [pageLocation, setPageLocation] = useState(null);
+
+	// to scrool to top of the page
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, [placeId]);
 
 	useEffect(() => {
-		const fetchLocations = async () => {
-			try {
-				const response = await fetchAllLocations();
-				const locationData = response.data.reduce((acc, location) => {
-					acc[location.city.toLowerCase()] = location;
-					return acc;
-				}, {});
-				setLocations(locationData);
-			} catch (error) {
-				console.error("Error fetching locations:", error);
-				navigate("/not-found");
-			}
-		};
+		// guard returns
+		if (isLoading || locations.length === 0) return;
 
-		fetchLocations();
-	}, []);
-	const pageLocation = locations[placeId.toLowerCase()];
+		// modify data for easy access
+		const dataMap = locations.reduce((acc, location) => {
+			acc[location.city.toLowerCase()] = location;
+			return acc;
+		}, {});
 
-	if (!pageLocation) {
-		navigate("/not-found");
-	}
+		setLocationDataMap(dataMap);
+
+		const currentLocation = dataMap[placeId.toLowerCase()];
+
+		// if current location not found in the map redirect to not found page
+		if (!currentLocation) {
+			navigate("/not-found");
+			return;
+		}
+
+		setPageLocation(currentLocation);
+	}, [locations, isLoading, placeId, navigate]);
 
 	return (
 		<>
@@ -50,15 +64,15 @@ const Explore = () => {
 							<h1 className={styles.maincontentDesc}>{pageLocation.place}</h1>
 
 							<div className={styles.mainTemperature}>
-								32<span className={styles.degree}>°</span>C
+								{explorerPageConstant.temperature}
+								<span className={styles.degree}>°</span>C
 							</div>
 						</div>
 
 						<figure className={styles.mainImgContainer}>
-							<img
-								src={`/src/assets/${placeId.toLowerCase()}.png`}
+							<Image
+								src={`/assets/${placeId.toLowerCase()}.png`}
 								alt={`${placeId} img`}
-								className={styles.mainImg}
 							/>
 						</figure>
 					</main>
@@ -79,17 +93,16 @@ const Explore = () => {
 					</div>
 
 					<div className={styles.locationContainer}>
-						<h2 className={styles.locationContainerTitle}>
-							Similar Destinations
-						</h2>
-						<p className={styles.locationContainerContent}>
-							Because you liked {capitalizedPlaceId}
-						</p>
+						<HeadingSubHeading
+							heading={explorerPageConstant.similarDestHeading}
+							subHeading={`${explorerPageConstant.similarDestSubHeading} ${capitalizedPlaceId}`}
+						/>
 
 						<div className={styles.cardsContainer}>
 							{pageLocation &&
 								pageLocation["relatedPlaces"].map((location) => {
-									const locationDetail = locations[location.toLowerCase()];
+									const locationDetail =
+										locationDataMap[location.toLowerCase()];
 									return (
 										<div className={styles.cardContainer}>
 											<Card

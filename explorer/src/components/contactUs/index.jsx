@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Button, Dropdown } from "@/components";
-import { fetchAllLocations } from "@/services/locationServices";
+import { Button, Dropdown, HeadingSubHeading, Input } from "@/components";
+import { contactUsComponentConstant } from "@/constants";
+import { useLocations } from "@/context";
 import styles from "./index.module.css";
 
 const ContactUs = () => {
-	const [locations, setLocations] = useState([]);
+	const { locations } = useLocations();
 	const [userData, setUserData] = useState({
 		name: "",
 		homeTown: "",
@@ -12,18 +13,6 @@ const ContactUs = () => {
 		contactNumber: "",
 	});
 	const [message, setMessage] = useState("");
-
-	useEffect(() => {
-		const fetchLocations = async () => {
-			try {
-				const response = await fetchAllLocations();
-				setLocations(response.data);
-			} catch (error) {
-				console.error("Error fetching locations:", error);
-			}
-		};
-		fetchLocations();
-	}, []);
 
 	// remove messages after 3 seconds
 	useEffect(() => {
@@ -40,39 +29,44 @@ const ContactUs = () => {
 			!userData.desiredLocation ||
 			!userData.contactNumber
 		) {
-			setMessage("Please fill in all fields before submitting.");
-			setMessage("failure");
+			setMessage(contactUsComponentConstant.missingDetailMessage);
+			return;
+		} else if (
+			userData.contactNumber.length !== 10 ||
+			isNaN(Number(userData.contactNumber))
+		) {
+			setMessage(contactUsComponentConstant.invalidContactMessage);
 			return;
 		}
 
-		setMessage("success");
+		setMessage(contactUsComponentConstant.successMessage);
 	};
 
 	return (
 		<footer className={styles.wrapper}>
 			<div className={styles.container}>
-				<h2 className={styles.heading}>Contact Us</h2>
-				<p className={styles.subHeading}>
-					Our Sales Team will reach out to you ASAP!
-				</p>
+				{/* heading with subheading */}
+				<HeadingSubHeading
+					heading={contactUsComponentConstant.heading}
+					subHeading={contactUsComponentConstant.subHeading}
+				/>
 
 				{/* inputs container */}
 				<div className={styles.inputsContainer}>
 					{/* individual inputs */}
 					<div className={styles.inputContainer}>
 						<label htmlFor="name" className={styles.label}>
-							Name
+							{contactUsComponentConstant.nameLabel}
 						</label>
 
-						<input
+						<Input
 							type="text"
 							id="name"
 							name="name"
-							className={styles.input}
-							onChange={(e) =>
+							onChange={(val) =>
 								setUserData((prevData) => ({
 									...prevData,
-									name: e.target.value,
+									name: val,
 								}))
 							}
 						/>
@@ -81,7 +75,7 @@ const ContactUs = () => {
 					{/* individual inputs */}
 					<div className={styles.inputContainer}>
 						<label htmlFor="homeTown" className={styles.label}>
-							Your Home Town
+							{contactUsComponentConstant.homeTownLabel}
 						</label>
 
 						<Dropdown
@@ -99,7 +93,7 @@ const ContactUs = () => {
 					{/* individual inputs */}
 					<div className={styles.inputContainer}>
 						<label htmlFor="desireLocation" className={styles.label}>
-							Where would you like to go?
+							{contactUsComponentConstant.desiredLocationLabel}
 						</label>
 
 						<Dropdown
@@ -120,18 +114,17 @@ const ContactUs = () => {
 					{/* individual inputs */}
 					<div className={styles.inputContainer}>
 						<label htmlFor="contactNumber" className={styles.label}>
-							Contact Number
+							{contactUsComponentConstant.contactNumberLabel}
 						</label>
 
-						<input
+						<Input
 							type="tel"
 							id="contactNumber"
 							name="contactNumber"
-							className={styles.input}
-							onChange={(e) =>
+							onChange={(val) =>
 								setUserData((prevData) => ({
 									...prevData,
-									contactNumber: e.target.value,
+									contactNumber: val,
 								}))
 							}
 						/>
@@ -139,27 +132,32 @@ const ContactUs = () => {
 				</div>
 
 				{/* submit button */}
-				<Button onClick={handleSubmit}>SUBMIT INTEREST</Button>
+				<Button onClick={handleSubmit}>
+					{contactUsComponentConstant.submitButton}
+				</Button>
 
 				{/* toast */}
 				{message === "success" ? (
-					<p className={styles.toast}>
-						Thank You{" "}
-						<span className={styles.toastHighlight}>{userData.name}</span> for
-						expressing your interest in travelling with us. Our Sales team will
-						get back with the best packages from{" "}
-						<span className={styles.toastHighlight}>{userData.homeTown}</span>{" "}
-						to{" "}
-						<span className={styles.toastHighlight}>
-							{userData.desiredLocation}
-						</span>
-						.
-					</p>
-				) : message === "failure" ? (
-					<p className={styles.toast}>
-						Please fill in all fields before submitting.
-					</p>
-				) : null}
+					<div className={styles.toastContainer}>
+						<p className={styles.toast}>
+							{contactUsComponentConstant.thankYou}{" "}
+							<span className={styles.toastHighlight}>{userData.name}</span>{" "}
+							{contactUsComponentConstant.messageText}{" "}
+							<span className={styles.toastHighlight}>{userData.homeTown}</span>{" "}
+							{contactUsComponentConstant.toText}{" "}
+							<span className={styles.toastHighlight}>
+								{userData.desiredLocation}
+							</span>
+							.
+						</p>
+					</div>
+				) : (
+					message && (
+						<div className={styles.toastContainer}>
+							<p className={styles.toast}>{message}</p>
+						</div>
+					)
+				)}
 			</div>
 		</footer>
 	);

@@ -10,12 +10,6 @@
 		.headerLogoContainer {
 			height: 1.6875rem;
 			width: 6.625rem;
-
-			.headerLogo {
-				height: 100%;
-				width: 100%;
-				object-fit: cover;
-			}
 		}
 	}
 
@@ -32,6 +26,27 @@
 
 		.headerLinkActive {
 			color: #000000;
+		}
+	}
+}
+
+@media (max-width: 1024) {
+	.header {
+		.headerLinks {
+			gap: 2rem;
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.header {
+		.headerLogoLink {
+			display: none;
+		}
+
+		.headerLinks {
+			width: 100%;
+			justify-content: space-around;
 		}
 	}
 }

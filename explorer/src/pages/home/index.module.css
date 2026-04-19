@@ -38,12 +38,6 @@
 	.mainImgContainer {
 		height: 35.5625rem;
 		width: 53rem;
-
-		.mainImg {
-			height: 100%;
-			width: 100%;
-			object-fit: cover;
-		}
 	}
 }
 
@@ -53,30 +47,50 @@
 	margin: auto;
 	padding: 5rem 0;
 
-	.locationContainerTitle {
-		color: #702053;
-		font-size: 2.3rem;
-		font-weight: 400;
-	}
-
-	.locationContainerContent {
-		color: #8a4974;
-		font-size: 1.15rem;
-		font-weight: 300;
-	}
-
 	.cardsContainer {
-		display: flex;
-		justify-content: center;
-		align-items: stretch;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
 		margin-top: 2.25rem;
 		column-gap: 1.5rem;
 		row-gap: 4.2rem;
+	}
+}
 
-		.cardContainer {
-			width: calc((100% - 3rem) / 3);
-			display: flex;
+@media (max-width: 1024px) {
+	.main {
+		display: flex;
+		flex-direction: column-reverse;
+
+		.mainContent {
+			width: 100%;
+			padding-inline: 2rem;
+
+			.mainDropdownContainer {
+				width: 100%;
+			}
+		}
+
+		.mainImgContainer {
+			height: 35.5625rem;
+			width: 100%;
+		}
+	}
+
+	.locationContainer {
+		padding-inline: 2rem;
+	}
+
+	.locationContainer {
+		.cardsContainer {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.locationContainer {
+		.cardsContainer {
+			grid-template-columns: repeat(1, 1fr);
 		}
 	}
 }

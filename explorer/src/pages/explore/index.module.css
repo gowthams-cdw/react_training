@@ -1,13 +1,14 @@
 .main {
 	display: flex;
+	margin-top: 0.2rem;
 
 	.mainContent {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		align-items: flex-start;
-		width: 34.7rem;
-		padding-top: 6.9rem;
+		width: 33.5rem;
+		padding-top: 6.7rem;
 		padding-left: 5.3rem;
 
 		.mainContentPlace {
@@ -20,17 +21,18 @@
 		.maincontentDesc {
 			background-color: #702053;
 			color: #ffffff;
-			font-size: 3rem;
-			padding: 3.7rem 3.5rem;
-			width: 49.7rem;
+			font-size: 2.8rem;
+			padding: 3.2rem 3.5rem 2.6rem 3.5rem;
+			width: 49.2rem;
 			z-index: 1;
 			margin-top: 0.85rem;
+			line-height: 1.45;
 		}
 
 		.mainTemperature {
 			font-size: 45px;
 			color: #702053;
-			margin-top: 0.9rem;
+			margin-top: 1.5rem;
 
 			.degree {
 				position: relative;
@@ -44,13 +46,6 @@
 
 	.mainImgContainer {
 		height: 35.5625rem;
-		width: 53rem;
-
-		.mainImg {
-			height: 100%;
-			width: 100%;
-			object-fit: cover;
-		}
 	}
 }
 
@@ -63,7 +58,7 @@
 		text-align: justify;
 		font-size: 1.7rem;
 		color: #171717;
-		font-weight: 300;
+		font-weight: 400;
 		line-height: 1.35;
 
 		.lineBreak {
@@ -78,30 +73,58 @@
 	margin: auto;
 	padding: 4.7rem 0 5rem 0;
 
-	.locationContainerTitle {
-		color: #702053;
-		font-size: 2.3rem;
-		font-weight: 400;
-	}
-
-	.locationContainerContent {
-		color: #8a4974;
-		font-size: 1.15rem;
-		font-weight: 300;
-	}
-
 	.cardsContainer {
-		display: flex;
-		justify-content: center;
-		align-items: stretch;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
 		margin-top: 2.25rem;
 		column-gap: 1.5rem;
 		row-gap: 4.2rem;
+	}
+}
 
-		.cardContainer {
-			width: calc((100% - 3rem) / 3);
-			display: flex;
+@media (max-width: 1024px) {
+	.main {
+		display: flex;
+		flex-direction: column-reverse;
+
+		.mainContent {
+			width: 100%;
+			padding-inline: 2rem;
+
+			.maincontentDesc {
+				width: 100%;
+			}
+		}
+
+		.mainImgContainer {
+			height: 35.5625rem;
+			width: 100%;
+		}
+	}
+
+	.fullDescriptionContainer {
+		padding-inline: 2rem;
+
+		.fullDescription {
+			font-size: 1.2rem;
+		}
+	}
+
+	.locationContainer {
+		padding-inline: 2rem;
+	}
+
+	.locationContainer {
+		.cardsContainer {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.locationContainer {
+		.cardsContainer {
+			grid-template-columns: repeat(1, 1fr);
 		}
 	}
 }

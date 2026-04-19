@@ -1,7 +1,19 @@
 import Button from "./button";
-import Header from "./header";
-import Dropdown from "./dropdown";
 import Card from "./card";
 import ContactUs from "./contactUs";
+import Dropdown from "./dropdown";
+import Header from "./header";
+import HeadingSubHeading from "./headingSubheading";
+import Image from "./image";
+import Input from "./input";
 
-export { Button, Header, Dropdown, Card, ContactUs };
+export {
+	Button,
+	Card,
+	ContactUs,
+	Dropdown,
+	Header,
+	HeadingSubHeading,
+	Image,
+	Input,
+};
