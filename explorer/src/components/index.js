@@ -6,6 +6,7 @@ import Header from "./header";
 import HeadingSubHeading from "./headingSubheading";
 import Image from "./image";
 import Input from "./input";
+import LabelInput from "./labelInput";
 
 export {
 	Button,
@@ -16,4 +17,5 @@ export {
 	HeadingSubHeading,
 	Image,
 	Input,
+	LabelInput,
 };

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { errorsConstant, routesConstant } from "@/constants";
 import { fetchAllLocations } from "@/services";
 
 const LocationContext = createContext(null);
@@ -18,7 +19,7 @@ export const LocationProvider = ({ children }) => {
 				setLocations(response.data);
 			} catch (error) {
 				console.error("Error fetching locations:", error);
-				navigate("/not-found");
+				navigate(routesConstant.notFound);
 			} finally {
 				setIsLoading(false);
 			}
@@ -38,7 +39,7 @@ export const useLocations = () => {
 	const context = useContext(LocationContext);
 
 	if (!context) {
-		throw new Error("useLocations must be used within a LocationProvider");
+		throw new Error(errorsConstant.locationContextError);
 	}
 
 	return context;

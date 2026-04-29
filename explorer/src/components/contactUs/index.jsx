@@ -1,11 +1,16 @@
+import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
-import { Button, Dropdown, HeadingSubHeading, Input } from "@/components";
-import { contactUsComponentConstant } from "@/constants";
-import { useLocations } from "@/context";
+import {
+	Button,
+	Dropdown,
+	HeadingSubHeading,
+	Input,
+	LabelInput,
+} from "@/components";
+import { contactUsComponentConstant, inputsConstant } from "@/constants";
 import styles from "./index.module.css";
 
-const ContactUs = () => {
-	const { locations } = useLocations();
+const ContactUs = ({ locations }) => {
 	const [userData, setUserData] = useState({
 		name: "",
 		homeTown: "",
@@ -31,10 +36,10 @@ const ContactUs = () => {
 		) {
 			setMessage(contactUsComponentConstant.missingDetailMessage);
 			return;
-		} else if (
-			userData.contactNumber.length !== 10 ||
-			isNaN(Number(userData.contactNumber))
-		) {
+		} else if (userData.name.length < 8 || !/^[A-Za-z]+$/.test(userData.name)) {
+			setMessage(contactUsComponentConstant.invalidNameMessage);
+			return;
+		} else if (!/^[6-9]\d{9}$/.test(userData.contactNumber)) {
 			setMessage(contactUsComponentConstant.invalidContactMessage);
 			return;
 		}
@@ -54,15 +59,14 @@ const ContactUs = () => {
 				{/* inputs container */}
 				<div className={styles.inputsContainer}>
 					{/* individual inputs */}
-					<div className={styles.inputContainer}>
-						<label htmlFor="name" className={styles.label}>
-							{contactUsComponentConstant.nameLabel}
-						</label>
-
+					<LabelInput
+						htmlFor={contactUsComponentConstant.nameIdentifier}
+						label={contactUsComponentConstant.nameLabel}
+					>
 						<Input
-							type="text"
-							id="name"
-							name="name"
+							type={inputsConstant.type.text}
+							id={contactUsComponentConstant.nameIdentifier}
+							name={contactUsComponentConstant.nameIdentifier}
 							onChange={(val) =>
 								setUserData((prevData) => ({
 									...prevData,
@@ -70,14 +74,13 @@ const ContactUs = () => {
 								}))
 							}
 						/>
-					</div>
+					</LabelInput>
 
 					{/* individual inputs */}
-					<div className={styles.inputContainer}>
-						<label htmlFor="homeTown" className={styles.label}>
-							{contactUsComponentConstant.homeTownLabel}
-						</label>
-
+					<LabelInput
+						htmlFor={contactUsComponentConstant.homeTownIdentifier}
+						label={contactUsComponentConstant.homeTownLabel}
+					>
 						<Dropdown
 							options={locations.map((location) => ({
 								label: location.city.toUpperCase(),
@@ -88,14 +91,13 @@ const ContactUs = () => {
 							}
 							transparentBg
 						/>
-					</div>
+					</LabelInput>
 
 					{/* individual inputs */}
-					<div className={styles.inputContainer}>
-						<label htmlFor="desireLocation" className={styles.label}>
-							{contactUsComponentConstant.desiredLocationLabel}
-						</label>
-
+					<LabelInput
+						htmlFor={contactUsComponentConstant.desireLocationIdentifier}
+						label={contactUsComponentConstant.desiredLocationLabel}
+					>
 						<Dropdown
 							options={locations.map((location) => ({
 								label: location.city.toUpperCase(),
@@ -109,18 +111,17 @@ const ContactUs = () => {
 							}
 							transparentBg
 						/>
-					</div>
+					</LabelInput>
 
 					{/* individual inputs */}
-					<div className={styles.inputContainer}>
-						<label htmlFor="contactNumber" className={styles.label}>
-							{contactUsComponentConstant.contactNumberLabel}
-						</label>
-
+					<LabelInput
+						htmlFor={contactUsComponentConstant.contactNumberIdentifier}
+						label={contactUsComponentConstant.contactNumberLabel}
+					>
 						<Input
-							type="tel"
-							id="contactNumber"
-							name="contactNumber"
+							type={inputsConstant.type.tel}
+							id={contactUsComponentConstant.contactNumberIdentifier}
+							name={contactUsComponentConstant.contactNumberIdentifier}
 							onChange={(val) =>
 								setUserData((prevData) => ({
 									...prevData,
@@ -128,7 +129,7 @@ const ContactUs = () => {
 								}))
 							}
 						/>
-					</div>
+					</LabelInput>
 				</div>
 
 				{/* submit button */}
@@ -161,6 +162,18 @@ const ContactUs = () => {
 			</div>
 		</footer>
 	);
+};
+
+ContactUs.propTypes = {
+	locations: PropTypes.arrayOf(
+		PropTypes.shape({
+			place: PropTypes.string,
+			city: PropTypes.string.isRequired,
+			shortDescription: PropTypes.string,
+			fullDescription: PropTypes.string,
+			relatedPlaces: PropTypes.arrayOf(PropTypes.string),
+		}),
+	).isRequired,
 };
 
 export default ContactUs;

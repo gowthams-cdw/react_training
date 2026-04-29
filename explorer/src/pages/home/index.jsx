@@ -9,7 +9,7 @@ import {
 	HeadingSubHeading,
 	Image,
 } from "@/components";
-import { homePageConstant } from "@/constants";
+import { homePageConstant, routesConstant } from "@/constants";
 import { useLocations } from "@/context";
 import styles from "./index.module.css";
 
@@ -47,14 +47,18 @@ const Home = () => {
 							onChange={(value) => setSelectedLocation(value)}
 							onEnter={(val) => {
 								if (!val) return;
-								navigate(`/explore/${selectedLocation.toLowerCase()}`);
+								navigate(
+									`${routesConstant.explore}/${selectedLocation.toLowerCase()}`,
+								);
 							}}
 						/>
 					</div>
 
 					<Button
 						onClick={() => {
-							navigate(`/explore/${selectedLocation.toLowerCase()}`);
+							navigate(
+								`${routesConstant.explore}/${selectedLocation.toLowerCase()}`,
+							);
 						}}
 						disabled={!selectedLocation}
 					>
@@ -64,7 +68,10 @@ const Home = () => {
 
 				{/* right */}
 				<figure className={styles.mainImgContainer}>
-					<Image src="/assets/cover.png" alt="main cover img" />
+					<Image
+						src={homePageConstant.coverImgSrc}
+						alt={homePageConstant.coverImgAlt}
+					/>
 				</figure>
 			</main>
 
@@ -79,7 +86,7 @@ const Home = () => {
 				<div className={styles.cardsContainer}>
 					{locations.length > 0 &&
 						locations.map((location) => (
-							<div className={styles.cardContainer}>
+							<div key={location.city} className={styles.cardContainer}>
 								<Card
 									key={location.place}
 									title={location.place}
@@ -92,7 +99,7 @@ const Home = () => {
 			</div>
 
 			{/* contact us */}
-			<ContactUs />
+			{locations && <ContactUs locations={locations} />}
 		</>
 	);
 };

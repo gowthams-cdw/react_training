@@ -8,28 +8,29 @@
 
 	.imgContainer {
 		width: 100%;
-		height: 17rem;
+		height: 17.2rem;
 	}
 
 	.title {
 		color: #090909;
-		margin-top: 1.1rem;
+		margin-top: 0.99rem;
 		font-size: 1.7rem;
 		font-weight: 200;
 	}
 
 	.location {
 		color: #151515;
-		margin-top: 0.2rem;
+		margin-top: 0.4rem;
 		font-weight: 600;
 	}
 
 	.content {
 		color: #171717;
-		margin-top: 1.5rem;
-		margin-bottom: 0.8rem;
+		margin-top: 1.36rem;
+		margin-bottom: 0.95rem;
 		font-size: 0.9rem;
 		font-weight: 300;
 		flex-grow: 1;
+		line-height: 1.25rem;
 	}
 }

@@ -1,4 +1,6 @@
 export const headerComponentConstant = {
+	logoSrc: "/assets/logo.png",
+	logoAlt: "explorer logo",
 	navLinks: [
 		{
 			text: "Hotels",

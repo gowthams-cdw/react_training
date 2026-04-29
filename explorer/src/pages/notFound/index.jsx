@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { notFoundPageConstant } from "@/constants";
 import styles from "./index.module.css";
 
 const NotFound = () => {
@@ -6,12 +7,13 @@ const NotFound = () => {
 
 	return (
 		<div className={styles.container}>
-			<h1 className={styles.title}>404 - Not Found</h1>
-			<p className={styles.message}>
-				The page you are looking for does not exist.
-			</p>
-			<button className={styles.button} onClick={() => navigate("/")}>
-				Go Home
+			<h1 className={styles.title}>{notFoundPageConstant.title}</h1>
+			<p className={styles.message}>{notFoundPageConstant.content}</p>
+			<button
+				className={styles.button}
+				onClick={() => navigate("/", { replace: true })}
+			>
+				{notFoundPageConstant.btnText}
 			</button>
 		</div>
 	);

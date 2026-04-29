@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
+import { eventsConstant } from "@/constants";
 import styles from "./index.module.css";
 
 const DropDown = ({
@@ -26,9 +27,13 @@ const DropDown = ({
 			}
 		};
 
-		document.addEventListener("mousedown", handleOutsideClick);
+		document.addEventListener(eventsConstant.mouse.click, handleOutsideClick);
 
-		return () => document.removeEventListener("mousedown", handleOutsideClick);
+		return () =>
+			document.removeEventListener(
+				eventsConstant.mouse.click,
+				handleOutsideClick,
+			);
 	}, [open]);
 
 	return (
@@ -37,7 +42,7 @@ const DropDown = ({
 			className={styles.dropdown}
 			tabIndex={0}
 			onKeyDown={(e) => {
-				if (e.key === "Enter" && selected.value) {
+				if (e.key === eventsConstant.keyboard.enter && selected.value) {
 					onEnter(selected.value);
 				}
 			}}

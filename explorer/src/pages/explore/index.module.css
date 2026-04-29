@@ -12,7 +12,7 @@
 		padding-left: 5.3rem;
 
 		.mainContentPlace {
-			color: #8e4f79;
+			color: #702053;
 			font-size: 3.8rem;
 			font-weight: 400;
 			margin-top: 2.9rem;
@@ -30,8 +30,8 @@
 		}
 
 		.mainTemperature {
-			font-size: 45px;
-			color: #702053;
+			font-size: 2.8125rem;
+			color: #000000;
 			margin-top: 1.5rem;
 
 			.degree {
@@ -46,6 +46,7 @@
 
 	.mainImgContainer {
 		height: 35.5625rem;
+		width: 100%;
 	}
 }
 
@@ -58,10 +59,11 @@
 		text-align: justify;
 		font-size: 1.7rem;
 		color: #171717;
-		font-weight: 400;
+		font-weight: 300;
 		line-height: 1.35;
 
 		.lineBreak {
+			display: block;
 			height: 2.3rem;
 		}
 	}
@@ -82,23 +84,66 @@
 	}
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1199px) {
 	.main {
 		display: flex;
 		flex-direction: column-reverse;
 
 		.mainContent {
 			width: 100%;
-			padding-inline: 2rem;
+			padding-inline: 1.5rem;
+
+			.mainContentPlace {
+				font-size: 3.5rem;
+			}
 
 			.maincontentDesc {
+				font-size: 2.5rem;
 				width: 100%;
+				padding: 2rem;
+			}
+
+			.mainTemperature {
+				font-size: 2.6rem;
 			}
 		}
 
 		.mainImgContainer {
+			padding-inline: 1.5rem;
 			height: 35.5625rem;
 			width: 100%;
+		}
+	}
+
+	.fullDescriptionContainer {
+		padding-inline: 1.5rem;
+
+		.fullDescription {
+			font-size: 1.5rem;
+		}
+	}
+
+	.locationContainer {
+		padding-inline: 1.3rem;
+	}
+}
+
+@media (max-width: 1024px) {
+	.main {
+		.mainContent {
+			.mainContentPlace {
+				font-size: 3rem;
+			}
+
+			.maincontentDesc {
+				font-size: 2rem;
+				width: 100%;
+				padding: 1rem;
+			}
+
+			.mainTemperature {
+				font-size: 2.1rem;
+			}
 		}
 	}
 
@@ -122,6 +167,30 @@
 }
 
 @media (max-width: 768px) {
+	.main {
+		.mainContent {
+			.mainContentPlace {
+				font-size: 2rem;
+			}
+
+			.maincontentDesc {
+				font-size: 1.2rem;
+				width: 100%;
+				padding: 0.5rem;
+			}
+
+			.mainTemperature {
+				font-size: 1.5rem;
+			}
+		}
+	}
+
+	.fullDescriptionContainer {
+		.fullDescription {
+			font-size: 1rem;
+		}
+	}
+
 	.locationContainer {
 		.cardsContainer {
 			grid-template-columns: repeat(1, 1fr);

@@ -1,7 +1,13 @@
 import PropTypes from "prop-types";
+import { inputsConstant } from "@/constants";
 import styles from "./index.module.css";
 
-const Input = ({ id, name, type = "text", onChange = () => {} }) => {
+const Input = ({
+	id,
+	name,
+	type = inputsConstant.type.text,
+	onChange = () => {},
+}) => {
 	return (
 		<input
 			type={type}

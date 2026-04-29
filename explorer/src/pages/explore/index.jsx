@@ -9,6 +9,7 @@ import {
 } from "@/components";
 import { explorerPageConstant } from "@/constants";
 import { useLocations } from "@/context";
+import { fetchLocationWeather } from "../../services";
 import styles from "./index.module.css";
 
 const Explore = () => {
@@ -18,10 +19,11 @@ const Explore = () => {
 	const capitalizedPlaceId = placeId.charAt(0).toUpperCase() + placeId.slice(1);
 
 	const { locations, isLoading } = useLocations();
+	const [temperature, setTemperature] = useState();
 	const [locationDataMap, setLocationDataMap] = useState({});
 	const [pageLocation, setPageLocation] = useState(null);
 
-	// to scrool to top of the page
+	// to scroll to top of the page
 	useEffect(() => {
 		window.scrollTo(0, 0);
 	}, [placeId]);
@@ -30,23 +32,34 @@ const Explore = () => {
 		// guard returns
 		if (isLoading || locations.length === 0) return;
 
-		// modify data for easy access
-		const dataMap = locations.reduce((acc, location) => {
-			acc[location.city.toLowerCase()] = location;
-			return acc;
-		}, {});
+		const setInitialData = async () => {
+			// modify data for easy access
+			const dataMap = locations.reduce((acc, location) => {
+				acc[location.city.toLowerCase()] = location;
+				return acc;
+			}, {});
 
-		setLocationDataMap(dataMap);
+			setLocationDataMap(dataMap);
 
-		const currentLocation = dataMap[placeId.toLowerCase()];
+			const currentLocation = dataMap[placeId.toLowerCase()];
+			const locationWeatherDetails = await fetchLocationWeather(placeId);
 
-		// if current location not found in the map redirect to not found page
-		if (!currentLocation) {
-			navigate("/not-found");
-			return;
-		}
+			// if current location not found in the map redirect to not found page
+			if (
+				!currentLocation ||
+				!locationWeatherDetails ||
+				!locationWeatherDetails.data ||
+				!locationWeatherDetails.data.main
+			) {
+				navigate("/not-found");
+				return;
+			}
 
-		setPageLocation(currentLocation);
+			setPageLocation(currentLocation);
+			setTemperature(parseInt(locationWeatherDetails.data.main.temp));
+		};
+
+		setInitialData();
 	}, [locations, isLoading, placeId, navigate]);
 
 	return (
@@ -64,7 +77,7 @@ const Explore = () => {
 							<h1 className={styles.maincontentDesc}>{pageLocation.place}</h1>
 
 							<div className={styles.mainTemperature}>
-								{explorerPageConstant.temperature}
+								{temperature}
 								<span className={styles.degree}>°</span>C
 							</div>
 						</div>
@@ -81,11 +94,11 @@ const Explore = () => {
 					<div className={styles.fullDescriptionContainer}>
 						<p className={styles.fullDescription}>
 							{pageLocation.fullDescription.split("\\n").map((line, index) => (
-								<span key={index}>
+								<span key={`${line}-${index}`}>
 									{line}
 									{index !==
 										pageLocation.fullDescription.split("\\n").length - 1 && (
-										<div className={styles.lineBreak}></div>
+										<span className={styles.lineBreak}></span>
 									)}
 								</span>
 							))}
@@ -104,7 +117,10 @@ const Explore = () => {
 									const locationDetail =
 										locationDataMap[location.toLowerCase()];
 									return (
-										<div className={styles.cardContainer}>
+										<div
+											key={locationDetail.city}
+											className={styles.cardContainer}
+										>
 											<Card
 												key={locationDetail.place}
 												title={locationDetail.place}
@@ -118,7 +134,7 @@ const Explore = () => {
 					</div>
 
 					{/* contact us */}
-					<ContactUs />
+					{locations && <ContactUs locations={locations} />}
 				</>
 			)}
 		</>

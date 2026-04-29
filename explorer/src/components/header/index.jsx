@@ -12,7 +12,10 @@ const Header = () => {
 				{/* figure component for logo */}
 				<figure className={styles.headerLogoContainer}>
 					{/* logo image */}
-					<Image src="/assets/logo.png" alt="explorer logo" />
+					<Image
+						src={headerComponentConstant.logoSrc}
+						alt={headerComponentConstant.logoAlt}
+					/>
 				</figure>
 			</Link>
 
@@ -21,6 +24,7 @@ const Header = () => {
 				{/* links */}
 				{headerComponentConstant.navLinks.map((navLink) => (
 					<NavLink
+						key={navLink.link}
 						to={navLink.link}
 						className={({ isActive }) =>
 							`${styles.headerLink} ${isActive && styles.headerLinkActive}`
