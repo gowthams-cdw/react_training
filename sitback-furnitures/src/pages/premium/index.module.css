@@ -1,0 +1,35 @@
+.mainContainer {
+	display: flex;
+	height: 100vh;
+	width: 100%;
+
+	.contentContainerWrapper {
+		display: flex;
+		align-items: end;
+		margin-left: 10.7rem;
+		margin-top: 5.2rem;
+		height: 37.5rem;
+		width: 60rem;
+		background: url("/src/assets/loginCover.jpg") center no-repeat;
+		background-size: cover;
+		color: #ffffff;
+
+		.contentContainer {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+      gap: 0.5rem;
+			width: 100%;
+      padding-block: 2.5rem;
+
+			.tagLine {
+				font-size: 3.6rem;
+			}
+
+      .comingSoon {
+        font-size: 3.8rem;
+      }
+		}
+	}
+}

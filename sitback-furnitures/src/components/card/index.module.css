@@ -1,0 +1,53 @@
+.cardContainer {
+	width: 100%;
+
+	.imgContainer {
+		height: 9rem;
+		width: 100%;
+		border-top-right-radius: 0.5rem;
+		border-bottom-left-radius: 0.5rem;
+		border-bottom-right-radius: 0.5rem;
+	}
+
+	.cardHeader {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 0.7rem;
+		font-weight: 600;
+		margin-top: 0.8rem;
+		color: #222222;
+	}
+
+	.cardQuantity,
+	.cardContent {
+		flex-grow: 1;
+		color: #4e4e4e;
+		font-size: 0.6rem;
+		font-weight: 400;
+		line-height: 1.55;
+		margin-top: 0.375rem;
+	}
+
+	.guarantee {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-size: 0.6rem;
+		margin-top: 0.7rem;
+		color: #3b8624;
+		font-weight: 600;
+	}
+
+	.seperatorLine {
+		margin: 0.7rem 0;
+		height: 0.0625rem;
+		width: 100%;
+		background-color: #f2f2f2;
+	}
+
+	.btnContainer {
+		display: flex;
+		justify-content: end;
+	}
+}

@@ -1,0 +1,15 @@
+.input {
+	width: 100%;
+	border: 0.0625rem solid #d6d4d3;
+	outline: none;
+	color: #d6d4d3;
+	padding: 1rem;
+
+	&::placeholder {
+		color: #d6d4d3;
+	}
+}
+
+.transparentBg {
+	background-color: transparent;
+}

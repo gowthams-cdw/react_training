@@ -1,0 +1,73 @@
+.mainContainer {
+	position: relative;
+	color: #ffffff;
+	height: 100vh;
+	width: 100vw;
+
+	.backgroundImgContainer {
+		position: fixed;
+		height: 100%;
+		width: 100%;
+		z-index: -1;
+	}
+
+	.loginFormContainer {
+		display: flex;
+		flex-direction: column;
+		position: absolute;
+		right: 5rem;
+		top: 8rem;
+		background-color: #000000b3;
+		padding: 2.9rem 2.12rem 0.2rem 2.12rem;
+		border-radius: 1rem;
+		width: 26.5rem;
+
+		.heading {
+			font-size: 3.3rem;
+			font-weight: 400;
+			transform: scaleY(1.1);
+			line-height: 1;
+			text-align: center;
+			margin-bottom: 1.8rem;
+
+			.subHeading {
+				display: block;
+				font-size: 2.3rem;
+				transform: scaleY(1.2);
+			}
+		}
+
+		.label {
+			font-size: 0.95rem;
+			margin-top: 1.3rem;
+			margin-bottom: 0.3rem;
+		}
+
+		.submitButtonContainer {
+			display: flex;
+			justify-content: end;
+			position: relative;
+			top: 1.5rem;
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.mainContainer {
+		.loginFormContainer {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: 90%;
+
+			.heading {
+				font-size: 2rem;
+
+				.subHeading {
+					font-size: 1rem;
+				}
+			}
+		}
+	}
+}
