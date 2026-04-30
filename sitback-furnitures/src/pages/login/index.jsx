@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LoginCover } from "@/assets";
-import { Button, Image, Input } from "@/components";
+import { Button, Image, Input, LabelInput } from "@/components";
 import {
 	buttonConstants,
 	inputsConstants,
@@ -45,32 +45,36 @@ const Login = () => {
 				</h1>
 
 				{/* username */}
-				<label htmlFor="username" className={styles.label}>
-					{loginConstants.userNameLabel}
-				</label>
-				<Input
-					type={inputsConstants.type.text}
-					name={loginConstants.userNameIdentifier}
-					id={loginConstants.userNameIdentifier}
-					transparentBg
-					onChange={(e) => {
-						setUserDetails((prev) => ({ ...prev, username: e.target.value }));
-					}}
-				/>
+				<LabelInput
+					label={loginConstants.userNameLabel}
+					identifier={loginConstants.userNameIdentifier}
+				>
+					<Input
+						type={inputsConstants.type.text}
+						name={loginConstants.userNameIdentifier}
+						id={loginConstants.userNameIdentifier}
+						transparentBg
+						onChange={(e) => {
+							setUserDetails((prev) => ({ ...prev, username: e.target.value }));
+						}}
+					/>
+				</LabelInput>
 
 				{/* password */}
-				<label htmlFor="password" className={styles.label}>
-					{loginConstants.passwordLabel}
-				</label>
-				<Input
-					type={inputsConstants.type.password}
-					name={loginConstants.passwordIdentifier}
-					id={loginConstants.passwordIdentifier}
-					transparentBg
-					onChange={(e) => {
-						setUserDetails((prev) => ({ ...prev, password: e.target.value }));
-					}}
-				/>
+				<LabelInput
+					label={loginConstants.passwordLabel}
+					identifier={loginConstants.passwordIdentifier}
+				>
+					<Input
+						type={inputsConstants.type.password}
+						name={loginConstants.passwordIdentifier}
+						id={loginConstants.passwordIdentifier}
+						transparentBg
+						onChange={(e) => {
+							setUserDetails((prev) => ({ ...prev, password: e.target.value }));
+						}}
+					/>
+				</LabelInput>
 
 				{/* submit button */}
 				<div className={styles.submitButtonContainer}>

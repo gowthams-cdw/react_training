@@ -42,7 +42,7 @@ const CartItem = ({ id, img, name, price, count }) => {
 };
 
 const Cart = () => {
-	const { cartItems } = useCart();
+	const { cartItems, totalCost } = useCart();
 	const navigate = useNavigate();
 
 	return (
@@ -71,7 +71,7 @@ const Cart = () => {
 						{cartConstants.totalAmount}
 					</div>
 					<div className={styles.totalAmount}>
-						{symbolsConstants.rupee} 51,490
+						{symbolsConstants.rupee} {totalCost.toLocaleString()}
 					</div>
 				</div>
 

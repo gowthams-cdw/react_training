@@ -37,12 +37,6 @@
 			}
 		}
 
-		.label {
-			font-size: 0.95rem;
-			margin-top: 1.3rem;
-			margin-bottom: 0.3rem;
-		}
-
 		.submitButtonContainer {
 			display: flex;
 			justify-content: end;
