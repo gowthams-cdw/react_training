@@ -13,7 +13,9 @@ const NotFound = () => {
 
 			<Button
 				variant="primary"
-				onClick={() => navigate(routesConstants.home, { replace: true })}
+				onClick={() =>
+					navigate(`${routesConstants.categories}/couches`, { replace: true })
+				}
 			>
 				<div className={styles.buttonContent}>
 					<FaArrowLeft />

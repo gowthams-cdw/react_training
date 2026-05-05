@@ -5,7 +5,6 @@ import { login as loginService } from "@/services";
 const authContext = createContext(null);
 
 const AuthProvider = ({ children }) => {
-	const [isLoggedIn, setIsLoggedIn] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [loggedInUser, setLoggedInUser] = useState(null);
 
@@ -17,7 +16,6 @@ const AuthProvider = ({ children }) => {
 				throw new Error("user not found.");
 			}
 
-			setIsLoggedIn(true);
 			setLoggedInUser(username);
 		} catch (error) {
 			throw new Error(`Cannot login: ${error.message}`);
@@ -26,11 +24,11 @@ const AuthProvider = ({ children }) => {
 		}
 	};
 
-	const logOut = () => setIsLoggedIn(false);
+	const logOut = () => setLoggedInUser(null);
 
 	return (
 		<authContext.Provider
-			value={{ login, logOut, isLoggedIn, isLoading, loggedInUser }}
+			value={{ login, logOut, isLoading, loggedInUser }}
 		>
 			{children}
 		</authContext.Provider>

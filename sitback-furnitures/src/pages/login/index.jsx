@@ -19,11 +19,18 @@ const Login = () => {
 	});
 
 	const { login, isLoading } = useAuth();
+	const [error, setError] = useState("");
 	const handleSubmit = async () => {
+		if (!userDetails.username || !userDetails.password) {
+			setError(loginConstants.invalidBodyErr);
+			return;
+		}
+
 		try {
 			await login(userDetails.username, userDetails.password);
 			navigate(routesConstants.home);
 		} catch (error) {
+			setError(loginConstants.invalidDetailsErr);
 			console.error(`${loginConstants.loginErrorMsg} ${error.message}`);
 		}
 	};
@@ -75,6 +82,8 @@ const Login = () => {
 						}}
 					/>
 				</LabelInput>
+
+				{error && <span className={styles.errorMessage}>{error}</span>}
 
 				{/* submit button */}
 				<div className={styles.submitButtonContainer}>

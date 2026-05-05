@@ -20,12 +20,13 @@
 	color: #ffffff;
 	font-size: 0.6rem;
 	padding: 0.45rem 0.9rem;
+	border-bottom-right-radius: 0.3rem;
 }
 
 .login {
 	background-color: #ffffff;
 	color: #000000;
-  padding: 0.8rem 2rem;
+	padding: 0.8rem 2rem;
 	border-bottom-right-radius: 1rem;
 	font-size: 1.15rem;
 }

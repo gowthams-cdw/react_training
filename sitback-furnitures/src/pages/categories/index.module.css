@@ -1,3 +1,13 @@
+.loadingContainer {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 5.625rem 2.1875rem;
+	height: calc(100vh - 11.25rem);
+	width: 100vw;
+	position: fixed;
+}
+
 .mainContainer {
 	display: flex;
 	justify-content: center;
@@ -6,10 +16,17 @@
 	.cardGrid {
 		flex: 1;
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
 		column-gap: 1.75rem;
 		row-gap: 2.1875rem;
 		width: 100%;
 		margin: 5.625rem 2.1875rem;
+	}
+
+	.gridThreeCols {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.gridFourCols {
+		grid-template-columns: repeat(4, 1fr);
 	}
 }

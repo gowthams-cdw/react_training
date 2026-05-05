@@ -8,6 +8,7 @@ import { contextsConstants } from "./contexts.constants";
 import { filePathsConstants } from "./filePaths.constants";
 import { inputsConstants } from "./inputs.constants";
 import {
+	categoryConstants,
 	confirmOrderConstants,
 	loginConstants,
 	notFoundConstants,
@@ -20,6 +21,7 @@ export {
 	buttonConstants,
 	cardConstants,
 	cartConstants,
+	categoryConstants,
 	confirmOrderConstants,
 	contextsConstants,
 	filePathsConstants,

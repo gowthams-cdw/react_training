@@ -5,15 +5,15 @@ import { useAuth } from "@/context";
 
 const ProtectedRoute = () => {
 	const navigate = useNavigate();
-	const { isLoggedIn } = useAuth();
+	const { loggedInUser } = useAuth();
 
 	useEffect(() => {
-		if (!isLoggedIn) {
+		if (!loggedInUser) {
 			navigate(routesConstants.login);
 		}
-	}, [isLoggedIn, navigate]);
+	}, [loggedInUser, navigate]);
 
-	return isLoggedIn ? <Outlet /> : null;
+	return loggedInUser ? <Outlet /> : null;
 };
 
 export default ProtectedRoute;

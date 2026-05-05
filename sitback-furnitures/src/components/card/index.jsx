@@ -45,7 +45,10 @@ const Card = ({
 							color={cardConstants.badgeColor}
 							size={cardConstants.badgeSize}
 						/>
-						{guaranteeYear} {cardConstants.guarantee}
+						{guaranteeYear}{" "}
+						{guaranteeYear === 1
+							? cardConstants.guarantee.singular
+							: cardConstants.guarantee.plural}
 					</div>
 
 					<div className={styles.seperatorLine}></div>

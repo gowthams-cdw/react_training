@@ -7,7 +7,7 @@ import styles from "./index.module.css";
 
 const Header = () => {
 	const navigate = useNavigate();
-	const { isLoggedIn, loggedInUser, logOut } = useAuth();
+	const { loggedInUser, logOut } = useAuth();
 	const [isProfileClicked, setIsProfileClicked] = useState(false);
 
 	return (
@@ -41,17 +41,17 @@ const Header = () => {
 			<span
 				className={styles.loggedInUser}
 				onClick={() => {
-					if (!isLoggedIn) navigate(routesConstants.login);
+					if (!loggedInUser) navigate(routesConstants.login);
 					setIsProfileClicked(true);
 				}}
 			>
-				{isLoggedIn ? loggedInUser : headerConstants.login}
+				{loggedInUser ? loggedInUser : headerConstants.login}
 				<span className={styles.caretDownIcon}>
-					{isLoggedIn && <FaCaretDown />}
+					{loggedInUser && <FaCaretDown />}
 				</span>
 
 				{/* log out dropdown */}
-				{isLoggedIn && isProfileClicked && (
+				{loggedInUser && isProfileClicked && (
 					<div
 						className={styles.menu}
 						onClick={() => {

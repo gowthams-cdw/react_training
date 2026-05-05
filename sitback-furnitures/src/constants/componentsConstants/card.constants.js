@@ -1,5 +1,8 @@
 export const cardConstants = {
-	guarantee: "YEARS GUARANTEE",
+	guarantee: {
+		singular: "YEAR GUARANTEE",
+		plural: "YEARS GUARANTEE",
+	},
 	badgeColor: "#3b8624",
 	badgeSize: 13,
 	addBtnText: "ADD TO CART",

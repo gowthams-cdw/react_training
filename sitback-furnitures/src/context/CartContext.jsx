@@ -8,6 +8,12 @@ const CartProvider = ({ children }) => {
 	const [isValidCart, setIsValidCart] = useState(false);
 	const [totalCost, setTotalCost] = useState(0);
 
+	const resetCart = () => {
+		setCartItems({});
+		setIsValidCart(false);
+		setTotalCost(0);
+	};
+
 	const addToCart = (id, itemData) => {
 		setCartItems((prev) => {
 			if (prev[id]) {
@@ -70,6 +76,7 @@ const CartProvider = ({ children }) => {
 				isValidCart,
 				totalCost,
 				isItemExists,
+				resetCart,
 			}}
 		>
 			{children}

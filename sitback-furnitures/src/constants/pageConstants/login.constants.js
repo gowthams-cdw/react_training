@@ -10,4 +10,8 @@ export const loginConstants = {
 	passwordLabel: "Password",
 	passwordIdentifier: "password",
 	loginBtnText: "LOGIN",
+
+	// errors
+	invalidBodyErr: "username and password required",
+	invalidDetailsErr: "Invalid username or password",
 };

@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { routesConstants } from "./constants";
 import { AuthProvider, CartProvider } from "./context";
+import { ProductLayout } from "./layouts";
 import {
 	Categories,
 	ConfirmOrder,
@@ -27,15 +28,19 @@ const App = () => {
 								/>
 							}
 						/>
-						<Route
-							path={`${routesConstants.categories}/:categoryId`}
-							element={<Categories />}
-						/>
-						<Route path={routesConstants.login} element={<Login />} />
 
-						<Route element={<ProtectedRoute />}>
-							<Route path={routesConstants.premium} element={<Premium />} />
+						<Route element={<ProductLayout />}>
+							<Route
+								path={`${routesConstants.categories}/:categoryId`}
+								element={<Categories />}
+							/>
+
+							<Route element={<ProtectedRoute />}>
+								<Route path={routesConstants.premium} element={<Premium />} />
+							</Route>
 						</Route>
+
+						<Route path={routesConstants.login} element={<Login />} />
 
 						<Route
 							path={routesConstants.confirmOrder}

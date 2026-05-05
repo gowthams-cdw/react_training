@@ -10,15 +10,19 @@ import { useAuth, useCart } from "@/context";
 import styles from "./index.module.css";
 
 const ConfirmOrder = () => {
-	const { isLoggedIn, loggedInUser } = useAuth();
-	const { isValidCart, cartItems } = useCart();
+	const { loggedInUser } = useAuth();
+	const { cartItems, resetCart } = useCart();
 	const navigate = useNavigate();
 
 	useEffect(() => {
-		if (!isValidCart) {
-			navigate(routesConstants.notFound);
+		if (Object.keys(cartItems).length === 0) {
+			navigate(`${routesConstants.categories}/couches`);
 		}
-	}, [isValidCart]);
+	}, []);
+
+	useEffect(() => {
+		return () => resetCart();
+	}, []);
 
 	return (
 		<>
@@ -27,13 +31,11 @@ const ConfirmOrder = () => {
 
 			{/* main section */}
 			<main className={styles.mainContainer}>
-				<h1 className={styles.heading}>
-					{confirmOrderConstants.heading}
-				</h1>
+				<h1 className={styles.heading}>{confirmOrderConstants.heading}</h1>
 
 				<p className={styles.thankYouMessage}>
 					{confirmOrderConstants.thankYouMessage(
-						isLoggedIn ? loggedInUser : null,
+						loggedInUser ? loggedInUser : null,
 					)}
 				</p>
 
